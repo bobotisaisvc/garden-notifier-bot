@@ -1,0 +1,30 @@
+name: Run Garden Notifier
+
+on:
+  schedule:
+    # Mengatur jadwal bot. Format di bawah ini berarti: Jalankan setiap 4 jam sekali.
+    # Anda bisa menyesuaikan angkanya (misal: */2 untuk 2 jam, */6 untuk 6 jam).
+    - cron: '0 */4 * * *'
+  
+  # Baris ini memungkinkan Anda menekan tombol "Run" secara manual di GitHub
+  workflow_dispatch: 
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kode dari repository
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install module yang dibutuhkan
+        run: pip install requests
+
+      - name: Jalankan Script Bot
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: python notifier.py
